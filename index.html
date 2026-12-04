@@ -15,33 +15,36 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0a1128;--card:#111b3c;--card2:#16224a;--line:#1f2d5c;--text:#eaf0ff;--mute:#8996c6;--blue:#4f7cff;--sky:#6ec6ff;--violet:#9a8cff;--bad:#ff6b81;
---top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);color-scheme:dark}
+--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--text);overscroll-behavior-y:none}
-body{font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;padding:calc(var(--top) + 10px) 16px calc(var(--bot) + 96px);max-width:430px;margin:0 auto}
+body{font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;max-width:480px;margin:0 auto;
+padding:calc(var(--top) + 10px) calc(clamp(12px,4.2vw,20px) + var(--r)) calc(var(--bot) + 96px) calc(clamp(12px,4.2vw,20px) + var(--l))}
 button{font:inherit;color:inherit;cursor:pointer}
-header{display:flex;align-items:center;justify-content:space-between;height:44px}
-h1{font-size:28px;font-weight:700;letter-spacing:-.03em;margin:0}
-.nav{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:22px;padding:3px}
-.nav button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:var(--sky)}
-.nav button:active{background:var(--card2)}
-.nav span{min-width:84px;text-align:center;font-size:13px;font-weight:600;text-transform:capitalize}
-.hero{display:flex;align-items:center;gap:16px;background:linear-gradient(145deg,#1a2a63,#111b3c);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px}
-.ring{position:relative;width:112px;height:112px;flex:none}
+header{display:flex;align-items:center;gap:8px;min-height:44px}
+h1{flex:1;min-width:0;font-size:clamp(22px,7.4vw,28px);font-weight:700;letter-spacing:-.03em;margin:0}
+.nav{display:flex;align-items:center;background:var(--card);border-radius:22px;padding:3px;flex:none}
+.nav button,.mbtn{width:clamp(30px,9vw,36px);height:clamp(30px,9vw,36px);border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:var(--sky);flex:none}
+.mbtn{background:var(--card);width:clamp(34px,10vw,40px);height:clamp(34px,10vw,40px)}
+.nav button:active,.mbtn:active{background:var(--card2)}
+.nav span{min-width:clamp(66px,21vw,88px);text-align:center;font-size:clamp(12px,3.5vw,13px);font-weight:600;text-transform:capitalize;white-space:nowrap}
+.hero{display:flex;align-items:center;gap:clamp(10px,4vw,18px);background:linear-gradient(145deg,#1a2a63,#111b3c);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,4.5vw,20px);margin-top:14px}
+.ring{position:relative;width:clamp(86px,29vw,120px);aspect-ratio:1;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10;stroke-linecap:round}
 .ring .t{stroke:var(--line)}
 .ring .p{stroke:url(#g);transition:stroke-dashoffset .5s,stroke .3s;stroke-dasharray:314.16;stroke-dashoffset:314.16}
 .ring.over .p{stroke:var(--bad)}
-.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;letter-spacing:-.02em}
-.ring b small{font-size:10px;font-weight:500;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
-.hero .info{min-width:0}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(17px,5.8vw,24px);letter-spacing:-.02em}
+.ring b small{font-size:clamp(8px,2.5vw,10px);font-weight:500;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.info{min-width:0;flex:1}
 .lbl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.big{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0 4px}
+.big{font-size:clamp(23px,8vw,32px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0 4px;overflow-wrap:anywhere}
 .big.over{color:var(--bad)}
 .sub{font-size:13px;color:var(--mute)}
-.card{background:var(--card);border-radius:20px;padding:16px;margin-top:12px}
-.m{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:5px 0}
+.card{background:var(--card);border-radius:20px;padding:clamp(12px,4vw,16px);margin-top:12px}
+.m{display:grid;grid-template-columns:clamp(58px,19vw,72px) 1fr auto;gap:10px;align-items:center;padding:5px 0}
 .m span{color:var(--mute);font-size:13px}
 .m i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .m i u{display:block;height:100%;border-radius:4px;transition:width .5s}
@@ -55,43 +58,39 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.03em;margin:0}
 .row .d{flex:1;min-width:0}
 .row .d b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .d small{color:var(--mute);font-size:12px}
-.row .a{font-weight:600;font-variant-numeric:tabular-nums}
+.row .a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .x{border:0;background:transparent;color:var(--mute);font-size:22px;padding:2px 6px}
 .empty{color:var(--mute);text-align:center;padding:26px 0;font-size:14px}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bot) + 14px);height:54px;padding:0 26px;border:0;border-radius:27px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(79,124,255,.45);display:flex;align-items:center;gap:8px}
 .fab:active{transform:translateX(-50%) scale(.97)}
 .sheet{position:fixed;inset:0;background:rgba(3,7,20,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;z-index:9}
 .sheet.show{display:flex}
-.panel{width:100%;max-width:430px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:10px 18px calc(var(--bot) + 18px);border-top:1px solid var(--line)}
+.panel{width:100%;max-width:480px;max-height:92dvh;overflow-y:auto;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:10px clamp(14px,5vw,20px) calc(var(--bot) + 18px);border-top:1px solid var(--line)}
 .grip{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
 .panel .seg{background:var(--bg);margin:0 0 4px}
-.panel input{width:100%;font:inherit;font-size:16px;padding:14px;margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0;-webkit-appearance:none;appearance:none}
+.panel input{width:100%;font:inherit;font-size:16px;padding:14px;margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0;-webkit-appearance:none;appearance:none;min-width:0}
 .panel input:focus{border-color:var(--blue)}
 .panel input[type=date]{min-height:50px}
 .save{width:100%;margin-top:14px;padding:15px;border:0;border-radius:15px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
-.more{width:38px;height:38px;border:0;border-radius:50%;background:var(--card);color:var(--sky);font-size:20px;line-height:1;padding:0}
-.more:active{background:var(--card2)}
-.backdrop{position:fixed;inset:0;z-index:7;display:none}.backdrop.show{display:block}
-.menu{position:fixed;z-index:8;top:calc(var(--top) + 60px);right:16px;width:244px;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none;transform-origin:top right}
-.menu.show{display:block;animation:pop .14s ease-out}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
-.menu .mh{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px 4px}
-.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px}
-.menu button:active{background:var(--line)}
-.menu button b{display:block;font-weight:600}
-.menu button small{color:var(--mute);font-size:12px}
+.opts{margin-top:8px;background:var(--bg);border-radius:16px;overflow:hidden}
+.opts button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px;text-align:left}
+.opts button:last-child{border:0}
+.opts button:active{background:var(--card2)}
+.opts small{color:var(--mute);font-size:12px;text-transform:capitalize;text-align:right}
+.cap{display:flex;gap:8px;align-items:center}
+.cap input{margin-top:8px;flex:1}
+.cap .save{width:auto;margin-top:8px;padding:14px 20px}
+@media (max-width:340px){.hero{flex-direction:column;align-items:flex-start}.fab{height:50px;padding:0 20px}}
+@media (max-height:560px){.fab{height:46px}body{padding-bottom:calc(var(--bot) + 76px)}}
+@media (min-width:481px){body{padding-top:calc(var(--top) + 24px)}}
 </style>
 </head>
 <body>
 <header>
   <h1>Budget</h1>
-  <div style="display:flex;align-items:center;gap:8px"><div class="nav"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div><button class="more" id="more" aria-label="Statement menu">⋯</button></div>
+  <div class="nav"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div>
+  <button class="mbtn" id="mbtn" aria-label="Menu">⋯</button>
 </header>
-<div class="backdrop" id="bd"></div>
-<div class="menu" id="menu"><div class="mh">Relevé de compte · PDF</div>
-<button data-k="month"><b>Month</b><small id="mM"></small></button>
-<button data-k="week"><b>Week</b><small id="mW"></small></button>
-<button data-k="all"><b>All time</b><small>Every entry</small></button></div>
 
 <section class="hero">
   <div class="ring" id="ring">
@@ -100,9 +99,9 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.03em;margin:0}
     <b><span id="pct">0%</span><small>of plafond</small></b>
   </div>
   <div class="info">
-    <div class="lbl" id="leftLbl">Left</div>
+    <div class="lbl" id="leftLbl">Left to spend</div>
     <div class="big" id="left">–</div>
-    <div class="sub">of 300 € plafond</div>
+    <div class="sub" id="capTxt"></div>
   </div>
 </section>
 
@@ -128,19 +127,29 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.03em;margin:0}
   </div>
 </div>
 
+<div class="sheet" id="mSheet">
+  <div class="panel">
+    <div class="grip"></div>
+    <div class="lbl">Account statement (PDF)</div>
+    <div class="opts" id="opts">
+      <button data-k="month"><b>Month</b><small id="mM"></small></button>
+      <button data-k="week"><b>This week</b><small id="mW"></small></button>
+      <button data-k="all"><b>All time</b><small>Every entry</small></button>
+    </div>
+    <div class="lbl" style="margin-top:20px">Monthly ceiling (€)</div>
+    <div class="cap"><input id="cInp" type="number" inputmode="decimal" step="1" placeholder="Amount"><button class="save" id="cSave">Save</button></div>
+  </div>
+</div>
+
 <script>
 (function(){
-var CAP=300,KEY='plafond-budget-v1';
+var CAP=300,KEY='plafond-budget-v2',CKEY='plafond-budget-cap';
+try{var c0=parseFloat(localStorage.getItem(CKEY));if(c0>0)CAP=c0}catch(e){}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 var today=iso(new Date());
 var entries=[];
-try{var r=localStorage.getItem(KEY);entries=r?JSON.parse(r):seed()}catch(e){entries=seed()}
-function seed(){return [
- {id:1,type:'expense',date:'2026-12-03',amount:8.28,desc:'Carrefour Contact'},
- {id:2,type:'expense',date:'2026-12-03',amount:20,desc:'Saved Money'},
- {id:3,type:'expense',date:'2026-12-03',amount:9.5,desc:'Dilan Kebab'},
- {id:4,type:'income',date:'2026-12-03',amount:145.4,desc:'Scholarship'},
- {id:5,type:'income',date:'2026-12-03',amount:50,desc:'Groceries budget'}]}
+try{var r0=localStorage.getItem(KEY);entries=r0?JSON.parse(r0):[]}catch(e){entries=[]}
+if(!Array.isArray(entries))entries=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
 var $=function(id){return document.getElementById(id)};
 var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
@@ -148,13 +157,22 @@ var cur=today.slice(0,7),tab='expense',ftype='expense';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function sum(t,l){return l.filter(function(e){return e.type===t}).reduce(function(s,e){return s+e.amount},0)}
 function setSeg(el,t){[].forEach.call(el.children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
-function shift(n){var p=cur.split('-');var d=new Date(+p[0],+p[1]-1+n,1);cur=iso(d).slice(0,7);render()}
+function fmtDate(s){var p=String(s).split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function shift(n){var p=cur.split('-');cur=iso(new Date(+p[0],+p[1]-1+n,1)).slice(0,7);render()}
+
+function range(k){
+ if(k==='week'){var n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()),a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7));var b=new Date(a);b.setDate(a.getDate()+6);
+  return {a:iso(a),b:iso(b),label:fmtDate(iso(a))+' - '+fmtDate(iso(b))}}
+ if(k==='month'){var q=cur.split('-');return {a:cur+'-01',b:cur+'-31',label:new Date(+q[0],+q[1]-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}}
+ return {a:'0000-00-00',b:'9999-99-99',label:'Toutes les opérations'}
+}
+
 function render(){
  var p=cur.split('-');
  $('month').textContent=new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
  var list=entries.filter(function(e){return e.date.slice(0,7)===cur}).sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id});
- var E=sum('expense',list),I=sum('income',list),B=I-E;
- var pct=E/CAP*100,over=E>CAP;
+ var E=sum('expense',list),I=sum('income',list),B=I-E,pct=E/CAP*100,over=E>CAP;
+ $('capTxt').textContent='of '+eur.format(CAP)+' plafond';
  $('pct').textContent=(Math.round(pct*10)/10).toLocaleString('fr-FR')+'%';
  $('arc').style.strokeDashoffset=314.16*(1-Math.min(pct,100)/100);
  $('ring').className='ring'+(over?' over':'');
@@ -167,12 +185,14 @@ function render(){
  $('bB').style.background=B<0?'var(--bad)':'var(--blue)';
  var rows=list.filter(function(e){return e.type===tab});
  $('list').innerHTML=rows.length?rows.map(function(e){
-  var d=e.date.split('-'),t=(e.desc||'?').charAt(0).toUpperCase();
-  return '<div class="row"><div class="dot">'+esc(t)+'</div><div class="d"><b>'+esc(e.desc||'No description')+'</b><small>'+d[2]+'/'+d[1]+'/'+d[0].slice(2)+'</small></div><span class="a">'+(tab==='income'?'+':'−')+eur.format(e.amount)+'</span><button class="x" data-id="'+e.id+'" aria-label="Delete">×</button></div>'}).join(''):'<div class="empty">Nothing here yet.</div>';
+  var t=(e.desc||'?').charAt(0).toUpperCase();
+  return '<div class="row"><div class="dot">'+esc(t)+'</div><div class="d"><b>'+esc(e.desc||'No description')+'</b><small>'+esc(fmtDate(e.date).slice(0,6)+e.date.slice(2,4))+'</small></div><span class="a">'+(tab==='income'?'+':'−')+eur.format(e.amount)+'</span><button class="x" data-id="'+e.id+'" aria-label="Delete">×</button></div>'}).join(''):'<div class="empty">Nothing here yet.</div>';
 }
 $('prev').onclick=function(){shift(-1)};$('next').onclick=function(){shift(1)};
 $('tabs').onclick=function(e){var t=e.target.getAttribute('data-t');if(!t)return;tab=t;setSeg($('tabs'),t);render()};
 $('list').onclick=function(e){var id=e.target.getAttribute('data-id');if(!id)return;entries=entries.filter(function(x){return String(x.id)!==id});save();render()};
+
+/* add entry */
 $('ftype').onclick=function(e){var t=e.target.getAttribute('data-t');if(!t)return;ftype=t;setSeg($('ftype'),t)};
 $('fab').onclick=function(){ftype=tab;setSeg($('ftype'),ftype);$('fDate').value=cur===today.slice(0,7)?today:cur+'-01';$('fAmt').value='';$('fDesc').value='';$('sheet').classList.add('show');setTimeout(function(){$('fAmt').focus()},60)};
 $('sheet').onclick=function(e){if(e.target===$('sheet'))$('sheet').classList.remove('show')};
@@ -185,61 +205,72 @@ $('save').onclick=function(){
  save();cur=d.slice(0,7);tab=ftype;setSeg($('tabs'),tab);
  $('sheet').classList.remove('show');render();
 };
-function fmt(n){var a=Math.abs(n).toFixed(2).split('.');a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (n<0?'-':'')+a[0]+','+a[1]+' \u20ac'}
-function dm(s){var q=s.split('-');return q[2]+'/'+q[1]+'/'+q[0].slice(2)}
-function scopeInfo(k){
- if(k==='month'){var q=cur.split('-');return {label:'Mois de '+new Date(+q[0],+q[1]-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),from:cur+'-01',to:cur+'-31',file:'releve-'+cur,cap:true}}
- if(k==='week'){var d=new Date(),n=(d.getDay()+6)%7,a=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-n)),b=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-n+6));return {label:'Semaine du '+dm(a)+' au '+dm(b),from:a,to:b,file:'releve-semaine-'+a}}
- return {label:'Toutes les op\u00e9rations',from:'0000-00-00',to:'9999-99-99',file:'releve-total'}}
-function enc(s){var o='';for(var i=0;i<s.length;i++){var c=s.charAt(i),n=s.charCodeAt(i);o+=c==='\u20ac'?'\x80':n<256?c:'?'}return o.replace(/([\\()])/g,'\\$1')}
-function tw(s,z){var t=0;for(var i=0;i<s.length;i++){var c=s.charAt(i);t+='0123456789\u20ac'.indexOf(c)>=0?556:',.: '.indexOf(c)>=0?278:c==='-'?333:540}return t*z/1000}
-function mkPDF(info,list){
- var NAVY='0.039 0.067 0.157',MUTE='0.42 0.46 0.62',INK='0.08 0.1 0.18',LIGHT='0.94 0.95 0.99',RED='0.84 0.2 0.3',GREEN='0.1 0.58 0.4',W='1 1 1',SOFT='0.7 0.78 1';
- var pages=[],c='',y=0;
- function rect(x,yy,w,h,r){c+=r+' rg '+x+' '+yy+' '+w+' '+h+' re f\n'}
- function txt(s,x,yy,z,b,r,al){s=String(s);if(al==='r')x-=tw(s,z);c+='BT /'+(b?'F2':'F1')+' '+z+' Tf '+r+' rg '+x.toFixed(2)+' '+yy+' Td ('+enc(s)+') Tj ET\n'}
- function head(){rect(40,y-5,515,18,NAVY);txt('DATE',48,y,7.5,1,W);txt('DESCRIPTION',110,y,7.5,1,W);txt('D\u00c9BIT',385,y,7.5,1,W,'r');txt('CR\u00c9DIT',460,y,7.5,1,W,'r');txt('SOLDE',548,y,7.5,1,W,'r');y-=22}
- var E=0,I=0;list.forEach(function(e){if(e.type==='income')I+=e.amount;else E+=e.amount});
- rect(0,752,595,90,NAVY);txt('Relev\u00e9 de compte',40,800,22,1,W);txt(info.label,40,778,11,0,SOFT);txt('\u00c9dit\u00e9 le '+dm(today),555,800,9,0,SOFT,'r');
- [['CR\u00c9DITS',fmt(I),GREEN],['D\u00c9BITS',fmt(E),RED],['SOLDE NET',fmt(I-E),I-E<0?RED:INK]].forEach(function(b,i){var x=40+i*177.5;rect(x,684,160,48,LIGHT);txt(b[0],x+12,718,7.5,1,MUTE);txt(b[1],x+12,696,14,1,b[2])});
- y=684;
- if(info.cap){y-=20;var pc=E/300*100;txt('Plafond mensuel 300,00 \u20ac  \u00b7  '+(Math.round(pc*10)/10).toString().replace('.',',')+' % atteint  \u00b7  '+(E<=300?'reste '+fmt(300-E):'d\u00e9passement '+fmt(E-300)),40,y,9,0,E>300?RED:MUTE)}
- y-=32;head();
- var bal=0;
- if(!list.length)txt('Aucune op\u00e9ration sur cette p\u00e9riode.',48,y,9,0,MUTE);
- list.forEach(function(e,i){
-  if(y<70){pages.push(c);c='';y=800;head()}
-  var inc=e.type==='income';bal+=inc?e.amount:-e.amount;
-  if(i%2===0)rect(40,y-5,515,17,LIGHT);
-  var d=e.desc||'-';if(d.length>42)d=d.slice(0,41)+'...';
-  txt(dm(e.date),48,y,8.5,0,INK);txt(d,110,y,8.5,0,INK);
-  if(inc)txt(fmt(e.amount),460,y,8.5,0,GREEN,'r');else txt(fmt(e.amount),385,y,8.5,0,RED,'r');
-  txt(fmt(bal),548,y,8.5,1,bal<0?RED:INK,'r');y-=17});
- if(list.length){y-=4;rect(40,y+12,515,1,'0.8 0.84 0.95');txt('TOTAL',48,y-2,8.5,1,INK);txt(fmt(E),385,y-2,8.5,1,RED,'r');txt(fmt(I),460,y-2,8.5,1,GREEN,'r');txt(fmt(I-E),548,y-2,8.5,1,I-E<0?RED:INK,'r')}
- pages.push(c);
- pages=pages.map(function(p,i){c='';txt('Budget  \u00b7  page '+(i+1)+'/'+pages.length,40,24,8,0,MUTE);return p+c});
- var objs=['<</Type/Catalog/Pages 2 0 R>>','','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'],kids=[];
- pages.forEach(function(p,i){var n=5+i*2;kids.push(n+' 0 R');objs.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(n+1)+' 0 R>>');objs.push('<</Length '+p.length+'>>\nstream\n'+p+'\nendstream')});
- objs[1]='<</Type/Pages/Kids['+kids.join(' ')+']/Count '+pages.length+'>>';
- var out='%PDF-1.4\n',off=[];
- objs.forEach(function(o,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
- var xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
- off.forEach(function(o){out+=String(o).padStart(10,'0')+' 00000 n \n'});
- out+='trailer\n<</Size '+(objs.length+1)+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
- var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
- return new Blob([u],{type:'application/pdf'})}
-function dl(b,n){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
-function makePDF(k){
- var s=scopeInfo(k);
- var list=entries.filter(function(e){return e.date>=s.from&&e.date<=s.to}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.type===b.type?0:a.type==='income'?-1:1)||a.id-b.id});
- var blob=mkPDF(s,list),file=null;
- try{file=new File([blob],s.file+'.pdf',{type:'application/pdf'})}catch(e){}
- if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Relev\u00e9 de compte'}).catch(function(e){if(!e||e.name!=='AbortError')dl(blob,s.file)});return}
- dl(blob,s.file)}
-function menu(on){$('menu').classList.toggle('show',on);$('bd').classList.toggle('show',on)}
-$('more').onclick=function(){var m=scopeInfo('month'),w=scopeInfo('week');$('mM').textContent=m.label.replace('Mois de ','');$('mW').textContent=dm(w.from)+' \u2013 '+dm(w.to);menu(true)};
-$('bd').onclick=function(){menu(false)};
-$('menu').onclick=function(e){var b=e.target.closest('button');if(!b)return;menu(false);makePDF(b.getAttribute('data-k'))};
+
+/* single menu: statement + ceiling */
+$('mbtn').onclick=function(){$('mM').textContent=range('month').label;$('mW').textContent=range('week').label;$('cInp').value=CAP;$('mSheet').classList.add('show')};
+$('mSheet').onclick=function(e){if(e.target===$('mSheet'))$('mSheet').classList.remove('show')};
+$('opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('mSheet').classList.remove('show');makePdf(b.getAttribute('data-k'))};
+$('cSave').onclick=function(){
+ var v=parseFloat($('cInp').value);
+ if(isNaN(v)||v<=0){$('cInp').style.borderColor='var(--bad)';return}
+ $('cInp').style.borderColor='';CAP=Math.round(v*100)/100;
+ try{localStorage.setItem(CKEY,String(CAP))}catch(e){}
+ $('mSheet').classList.remove('show');render();
+};
+
+/* minimal PDF writer (Helvetica, WinAnsi) */
+function enc(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+ if(c===0x20AC)c=0x80;else if(c===0x2013||c===0x2212)c=0x2D;else if(c===0x2019)c=0x27;else if(c>255)c=63;
+ var ch=String.fromCharCode(c);o+=(ch==='('||ch===')'||ch==='\\')?'\\'+ch:ch}return o}
+function tw(s,sz){var w=0;for(var i=0;i<s.length;i++){var ch=s.charAt(i);w+=/[0-9€]/.test(ch)?.556:/[ ,.;:'|!ilIjtf]/.test(ch)?.278:/[mwMW]/.test(ch)?.8:.57}return w*sz}
+function mny(n){return (n<0?'-':'')+Math.abs(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
+function cut(s,sz,max){if(tw(s,sz)<=max)return s;while(s.length>1&&tw(s+'...',sz)>max)s=s.slice(0,-1);return s+'...'}
+
+function makePdf(k){
+ var r=range(k);
+ var list=entries.filter(function(e){return e.date>=r.a&&e.date<=r.b}).sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id});
+ var E=sum('expense',list),I=sum('income',list),pages=[],c,y;
+ function np(){c=[];pages.push(c)}
+ function T(x,yy,t,sz,bold,right,rgb){var xx=right?x-tw(t,sz):x;c.push((rgb||'0.06 0.1 0.25')+' rg BT /'+(bold?'F2':'F1')+' '+sz+' Tf '+xx.toFixed(1)+' '+yy+' Td ('+enc(t)+') Tj ET')}
+ function L(yy){c.push('0.82 0.85 0.93 RG 0.6 w 40 '+yy+' m 555 '+yy+' l S')}
+ function head(){c.push('0.9 0.93 1 rg 40 '+(y-6)+' 515 20 re f');T(46,y-1,'Date',9,1);T(120,y-1,'Description',9,1);T(450,y-1,'Débit',9,1,1);T(551,y-1,'Crédit',9,1,1);y-=24}
+ var RED='0.85 0.2 0.3',GREY='0.45 0.5 0.65';
+ np();c.push('0.31 0.49 1 rg 40 812 515 5 re f');
+ y=786;T(40,y,'Relevé de compte',22,1);y-=24;
+ T(40,y,'Période : '+r.label,11,0);y-=15;
+ T(40,y,'Édité le '+fmtDate(today),10,0,0,GREY);y-=30;
+ function S(a,b,bold,rgb){T(40,y,a,11,bold);T(250,y,b,11,bold,1,rgb);y-=18}
+ S('Total dépenses',mny(E));S('Total revenus',mny(I));S('Solde',mny(I-E),1,I-E<0?RED:null);
+ if(k==='month'){y-=6;S('Plafond mensuel',mny(CAP));S('Plafond atteint',(Math.round(E/CAP*1000)/10).toString().replace('.',',')+' %');S(E>CAP?'Dépassement':'Reste disponible',mny(Math.abs(CAP-E)),1,E>CAP?RED:null)}
+ y-=22;head();
+ if(!list.length)T(40,y,'Aucune opération sur cette période.',10,0,0,GREY);
+ list.forEach(function(e){
+  if(y<70){np();y=790;head()}
+  T(46,y,fmtDate(e.date),9.5,0);T(120,y,cut(e.desc||'-',9.5,270),9.5,0);
+  if(e.type==='expense')T(450,y,mny(e.amount),9.5,0,1,'0.8 0.2 0.3');else T(551,y,mny(e.amount),9.5,0,1,'0.1 0.55 0.35');
+  L(y-7);y-=19;
+ });
+ pages.forEach(function(p,i){c=p;T(267,28,'Page '+(i+1)+' / '+pages.length,8,0,0,GREY)});
+ var n=pages.length,o=[],kids=[],i;
+ for(i=0;i<n;i++)kids.push((5+2*i)+' 0 R');
+ o[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ o[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
+ o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ pages.forEach(function(p,i){var d=p.join('\n');
+  o[5+2*i]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+2*i)+' 0 R >>';
+  o[6+2*i]='<< /Length '+d.length+' >>\nstream\n'+d+'\nendstream'});
+ var out='%PDF-1.4\n',off=[],N=o.length-1,j;
+ for(j=1;j<=N;j++){off[j]=out.length;out+=j+' 0 obj\n'+o[j]+'\nendobj\n'}
+ var xp=out.length;out+='xref\n0 '+(N+1)+'\n0000000000 65535 f \n';
+ for(j=1;j<=N;j++)out+=('0000000000'+off[j]).slice(-10)+' 00000 n \n';
+ out+='trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xp+'\n%%EOF';
+ var bytes=new Uint8Array(out.length);for(j=0;j<out.length;j++)bytes[j]=out.charCodeAt(j)&255;
+ var name='releve-'+k+'-'+today+'.pdf',blob=new Blob([bytes],{type:'application/pdf'});
+ try{var f=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}}catch(e){}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1500);
+}
 render();
 })();
 </script>
